@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class ReceiptItem extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'receipt_id',
+        'description',
+        'qty',
+        'unit_price',
+        'line_total',
+    ];
+
+    protected $casts = [
+        'qty' => 'decimal:4',
+        'unit_price' => 'decimal:6',
+        'line_total' => 'decimal:6',
+    ];
+
+    public function receipt()
+    {
+        return $this->belongsTo(Receipt::class);
+    }
+}
